@@ -6,15 +6,11 @@
 <title>Ergo Ratownik 24/7</title>
 
 <style>
-*{box-sizing:border-box}
-  <script>
-if ("serviceWorker" in navigator) {
-  navigator.serviceWorker
-    .register("./service-worker.js")
-    .then(() => console.log("Service Worker uruchomiony"))
-    .catch(err => console.log(err));
+
+*{
+box-sizing:border-box;
 }
-</script>
+
 body{
 margin:0;
 font-family:Arial,Helvetica,sans-serif;
@@ -100,14 +96,15 @@ text-align:center;
 font-size:12px;
 color:#666;
 }
-</style>
-</head>
 
+</style>
+
+</head>
 <body>
 
 <div class="emergency"
-onclick="alert('Zadzwoń pod numer 112 lub 999')">
-📞 WEZWIJ POMOC 112 lub 999
+onclick="alert('Zadzwoń pod numer 112')">
+📞 WEZWIJ POMOC 112
 </div>
 
 <div class="header">
@@ -117,13 +114,14 @@ onclick="alert('Zadzwoń pod numer 112 lub 999')">
 <!-- MENU -->
 
 <div id="home" class="screen active">
+
 <h2>Wybierz zdarzenie</h2>
 
 <button class="red" onclick="showScreen('rko')">
 🫀 Nagłe zatrzymanie krążenia
-
 </button>
 
+<button class="blue" onclick="showScreen('zawal')">
 ❤️ Podejrzenie zawału
 </button>
 
@@ -139,28 +137,30 @@ onclick="alert('Zadzwoń pod numer 112 lub 999')">
 🔥 Oparzenia
 </button>
 
+<button class="blue" onclick="showScreen('dzieci')">
+👶 Pierwsza pomoc dzieci
+</button>
+
 <div class="card">
 <b>Ważne:</b><br>
 Aplikacja nie zastępuje pomocy medycznej.
-W sytuacji zagrożenia życia natychmiast dzwoń pod 112.
+W sytuacji zagrożenia życia dzwoń pod 112.
 </div>
 
-<div class="footer">
-Ergo Ratownik 24/7 MVP
-</div>
 </div>
 
-<!-- RKO -->
+<!-- NZK -->
 
 <div id="rko" class="screen">
+
 <h2>🫀 Nagłe zatrzymanie krążenia</h2>
 
 <div class="card">
-1. Sprawdź bezpieczeństwo.
+1. Zapewnij bezpieczeństwo.
 </div>
 
 <div class="card">
-2. Sprawdź reakcję poszkodowanego.
+2. Oceń reakcję poszkodowanego.
 </div>
 
 <div class="card">
@@ -168,268 +168,4 @@ Ergo Ratownik 24/7 MVP
 </div>
 
 <div class="card">
-4. Oceń oddech maksymalnie przez 10 sekund.
-</div>
-
-<button class="green"
-onclick="alert('Ułóż w pozycji bezpiecznej i monitoruj oddech.')">
-Oddycha prawidłowo
-</button>
-
-<button class="red"
-onclick="showScreen('rko2')">
-Nie oddycha prawidłowo
-</button>
-
-<button class="gray" onclick="showScreen('home')">
-Powrót
-</button>
-</div>
-
-<div id="rko2" class="screen">
-
-<h2>🚨 Rozpocznij RKO</h2>
-<button class="red" onclick="alert('Metronom RKO')">
-🎵 Metronom RKO
-</button>
-<div class="card">
-✅ Wezwij pomoc i poproś o AED.
-</div>
-
-<div class="card">
-✅ 30 uciśnięć klatki piersiowej.
-</div>
-
-<div class="card">
-✅ 2 oddechy ratownicze (jeśli potrafisz).
-</div>
-
-<div class="card">
-✅ Głębokość 5-6 cm.
-</div>
-
-<div class="card">
-✅ Tempo 100-120/min.
-</div>
-
-<button class="red"
-onclick="alert('Kontynuuj RKO do przyjazdu służb lub odzyskania oznak życia.')">
-Kontynuuj RKO
-</button>
-
-<button class="gray" onclick="showScreen('home')">
-Powrót
-</button>
-
-</div>
-
-<!-- ZAWAL -->
-
-<div id="zawal" class="screen">
-
-<h2>❤️ Podejrzenie zawału</h2>
-
-<div class="card">
-Objawy:
-<ul>
-<li>Ból w klatce piersiowej</li>
-<li>Duszność</li>
-<li>Zimne poty</li>
-<li>Nudności</li>
-</ul>
-</div>
-
-<div class="card">
-1. Przerwij wysiłek.
-</div>
-
-<div class="card">
-2. Posadź chorego.
-</div>
-
-<div class="card">
-3. Wezwij pomoc.
-</div>
-
-<div class="card">
-4. Monitoruj oddech.
-</div>
-
-<button class="gray" onclick="showScreen('home')">
-Powrót
-</button>
-</div>
-
-<!-- UDAR -->
-
-<div id="udar" class="screen">
-
-<h2>🧠 Test FAST</h2>
-
-<div class="card">
-🙂 Czy twarz jest asymetryczna?
-</div>
-
-<div class="card">
-✋ Czy jedna ręka opada?
-</div>
-
-<div class="card">
-🗣 Czy występują zaburzenia mowy?
-</div>
-
-<div class="card">
-Jeżeli TAK na którekolwiek pytanie:
-natychmiast zadzwoń pod 112.
-</div>
-
-<button class="gray" onclick="showScreen('home')">
-Powrót
-</button>
-</div>
-
-<!-- ZADŁAWIENIE -->
-
-<div id="zadlawienie" class="screen">
-
-<h2>🫁 Zadławienie</h2>
-
-<div class="card">
-Czy kaszel jest skuteczny?
-</div>
-
-<button class="green"
-onclick="alert('Zachęcaj do kaszlu i obserwuj.')">
-TAK
-</button>
-
-<button class="red"
-onclick="showScreen('zadlawienie2')">
-NIE
-</button>
-
-<button class="gray" onclick="showScreen('home')">
-Powrót
-</button>
-
-</div>
-
-<div id="zadlawienie2" class="screen">
-
-<h2>🫁 Niedrożność dróg oddechowych</h2>
-
-<div class="card">
-1. Wykonaj 5 uderzeń między łopatki.
-</div>
-
-<div class="card">
-2. Wykonaj 5 uciśnięć nadbrzusza.
-</div>
-
-<div class="card">
-3. Powtarzaj do skutku.
-</div>
-
-<div class="card">
-4. Jeśli poszkodowany straci przytomność rozpocznij RKO.
-</div>
-
-<button class="gray" onclick="showScreen('home')">
-Powrót
-</button>
-
-</div>
-
-<!-- OPARZENIA -->
-
-<div id="oparzenia" class="screen">
-
-<h2>🔥 Oparzenia</h2>
-
-<div class="card">
-✅ Chłodź bieżącą wodą przez 20 minut.
-</div>
-
-<div class="card">
-✅ Usuń biżuterię i ciasne przedmioty.
-</div>
-
-<div class="card">
-✅ Załóż jałowy opatrunek.
-</div>
-
-<div class="card">
-❌ Nie stosuj lodu.
-</div>
-
-<div class="card">
-❌ Nie smaruj tłuszczem.
-</div>
-
-<button class="gray" onclick="showScreen('home')">
-Powrót
-</button>
-
-</div>
-
-<script>
-function showScreen(id){
-
-document.querySelectorAll('.screen').forEach(screen=>{
-screen.classList.remove('active');
-});
-
-document.getElementById(id).classList.add('active');
-
-window.scrollTo({
-top:0,
-behavior:'smooth'
-});
-}
-</script>
-<script>
-
-let metronome = null;
-
-function toggleMetronome() {
-
-    if (metronome) {
-        clearInterval(metronome);
-        metronome = null;
-        alert("Metronom zatrzymany");
-        return;
-    }
-
-    const audioContext =
-        new (window.AudioContext || window.webkitAudioContext)();
-
-    metronome = setInterval(() => {
-
-        const osc = audioContext.createOscillator();
-        const gain = audioContext.createGain();
-
-        osc.connect(gain);
-        gain.connect(audioContext.destination);
-
-        osc.frequency.value = 1000;
-
-        gain.gain.setValueAtTime(
-            0.2,
-            audioContext.currentTime
-        );
-
-        gain.gain.exponentialRampToValueAtTime(
-            0.0001,
-            audioContext.currentTime + 0.1
-        );
-
-        osc.start();
-        osc.stop(audioContext.currentTime + 0.1);
-
-    }, 545);
-
-}
-
-</script>
-</body>
-</html>
+4. Oceń oddech przez
