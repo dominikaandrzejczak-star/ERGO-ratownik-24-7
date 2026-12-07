@@ -2,18 +2,18 @@
 <html lang="pl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ergo Ratownik 24/7</title>
 
 <style>
-
 *{
 box-sizing:border-box;
+margin:0;
+padding:0;
 }
 
 body{
-margin:0;
-font-family:Arial,Helvetica,sans-serif;
+font-family:Arial,sans-serif;
 background:#f4f4f4;
 color:#222;
 }
@@ -21,16 +21,29 @@ color:#222;
 .header{
 background:#d90429;
 color:white;
-padding:18px;
 text-align:center;
+padding:20px;
 font-size:28px;
 font-weight:bold;
+}
+
+.emergency{
+background:#ff0000;
+color:white;
+text-align:center;
+padding:15px;
+font-size:22px;
+font-weight:bold;
+cursor:pointer;
+position:sticky;
+top:0;
+z-index:100;
 }
 
 .screen{
 display:none;
 padding:20px;
-max-width:700px;
+max-width:900px;
 margin:auto;
 }
 
@@ -38,15 +51,23 @@ margin:auto;
 display:block;
 }
 
+.card{
+background:white;
+padding:15px;
+margin-top:10px;
+border-radius:10px;
+box-shadow:0 2px 6px rgba(0,0,0,0.12);
+}
+
 button{
 width:100%;
-padding:16px;
-margin:8px 0;
+padding:15px;
+margin-top:10px;
 border:none;
-border-radius:12px;
+border-radius:10px;
+cursor:pointer;
 font-size:18px;
 font-weight:bold;
-cursor:pointer;
 }
 
 .red{
@@ -69,37 +90,32 @@ background:#6c757d;
 color:white;
 }
 
-.card{
-background:white;
-padding:15px;
-border-radius:12px;
-margin-top:10px;
-box-shadow:0 2px 5px rgba(0,0,0,0.1);
+.timer{
+font-size:32px;
+font-weight:bold;
+text-align:center;
+color:#d90429;
 }
 
-.emergency{
-position:sticky;
-top:0;
-z-index:5;
-background:#ff0000;
-color:white;
-padding:16px;
+.metronome{
+font-size:36px;
 text-align:center;
-font-size:22px;
-font-weight:bold;
-cursor:pointer;
+margin-top:10px;
+}
+
+.blink{
+color:red;
 }
 
 .footer{
-margin-top:30px;
 text-align:center;
+padding:25px;
 font-size:12px;
 color:#666;
 }
-
 </style>
-
 </head>
+
 <body>
 
 <div class="emergency"
@@ -111,40 +127,44 @@ onclick="alert('Zadzwoń pod numer 112')">
 🚑 Ergo Ratownik 24/7
 </div>
 
-<!-- MENU -->
+<!-- STRONA GŁÓWNA -->
 
 <div id="home" class="screen active">
 
 <h2>Wybierz zdarzenie</h2>
 
-<button class="red" onclick="showScreen('rko')">
+<button class="red"
+onclick="showScreen('rko')">
 🫀 Nagłe zatrzymanie krążenia
 </button>
 
-<button class="blue" onclick="showScreen('zawal')">
+<button class="blue"
+onclick="showScreen('zawal')">
 ❤️ Podejrzenie zawału
 </button>
 
-<button class="blue" onclick="showScreen('udar')">
+<button class="blue"
+onclick="showScreen('udar')">
 🧠 Podejrzenie udaru
 </button>
 
-<button class="green" onclick="showScreen('zadlawienie')">
+<button class="green"
+onclick="showScreen('zadlawienie')">
 🫁 Zadławienie
 </button>
 
-<button class="green" onclick="showScreen('oparzenia')">
+<button class="green"
+onclick="showScreen('oparzenia')">
 🔥 Oparzenia
 </button>
 
-<button class="blue" onclick="showScreen('dzieci')">
+<button class="blue"
+onclick="showScreen('dzieci')">
 👶 Pierwsza pomoc dzieci
 </button>
 
 <div class="card">
-<b>Ważne:</b><br>
-Aplikacja nie zastępuje pomocy medycznej.
-W sytuacji zagrożenia życia dzwoń pod 112.
+Aplikacja edukacyjna pierwszej pomocy oparta o zasady ERC.
 </div>
 
 </div>
@@ -160,7 +180,7 @@ W sytuacji zagrożenia życia dzwoń pod 112.
 </div>
 
 <div class="card">
-2. Oceń reakcję poszkodowanego.
+2. Sprawdź reakcję.
 </div>
 
 <div class="card">
@@ -168,4 +188,304 @@ W sytuacji zagrożenia życia dzwoń pod 112.
 </div>
 
 <div class="card">
-4. Oceń oddech przez
+4. Oceń oddech przez maksymalnie 10 sekund.
+</div>
+
+<button class="green"
+onclick="alert('Pozycja bezpieczna')">
+Oddycha prawidłowo
+</button>
+
+<button class="red"
+onclick="showScreen('rko2')">
+Nie oddycha prawidłowo
+</button>
+
+<button class="gray"
+onclick="showScreen('home')">
+Powrót
+</button>
+
+</div>
+
+<!-- RKO -->
+
+<div id="rko2" class="screen">
+
+<h2>🚨 Rozpocznij RKO</h2>
+
+<div class="card">
+⏱️ Czas RKO
+<div id="timer" class="timer">00:00</div>
+</div>
+
+<button class="red"
+onclick="toggleMetronome()">
+🎵 Start / Stop Metronomu
+</button>
+
+<div id="beat" class="metronome">
+⚫
+</div>
+
+<div class="card">
+✅ Wezwij pomoc i AED
+</div>
+
+<div class="card">
+✅ 30 uciśnięć
+</div>
+
+<div class="card">
+✅ 2 oddechy ratownicze
+</div>
+
+<div class="card">
+✅ Tempo 100–120/min
+</div>
+
+<div class="card">
+✅ Głębokość 5–6 cm
+</div>
+
+<button class="gray"
+onclick="showScreen('home')">
+Powrót
+</button>
+
+</div>
+
+<!-- ZAWAŁ -->
+
+<div id="zawal" class="screen">
+
+<h2>❤️ Podejrzenie zawału</h2>
+
+<div class="card">
+• ból w klatce piersiowej<br>
+• duszność<br>
+• zimne poty<br>
+• nudności
+</div>
+
+<div class="card">
+1. Przerwij wysiłek.
+</div>
+
+<div class="card">
+2. Posadź chorego.
+</div>
+
+<div class="card">
+3. Dzwoń 112.
+</div>
+
+<div class="card">
+4. Monitoruj oddech.
+</div>
+
+<button class="gray"
+onclick="showScreen('home')">
+Powrót
+</button>
+
+</div>
+
+<!-- UDAR -->
+
+<div id="udar" class="screen">
+
+<h2>🧠 Test FAST</h2>
+
+<div class="card">🙂 Asymetria twarzy?</div>
+<div class="card">✋ Opadanie ręki?</div>
+<div class="card">🗣 Zaburzenia mowy?</div>
+<div class="card">
+Jeżeli TAK → dzwoń 112.
+</div>
+
+<button class="gray"
+onclick="showScreen('home')">
+Powrót
+</button>
+
+</div>
+
+<!-- ZADŁAWIENIE -->
+
+<div id="zadlawienie" class="screen">
+
+<h2>🫁 Zadławienie</h2>
+
+<div class="card">
+Czy kaszel jest skuteczny?
+</div>
+
+<button class="green"
+onclick="alert('Zachęcaj do kaszlu')">
+TAK
+</button>
+
+<button class="red"
+onclick="showScreen('zadlawienie2')">
+NIE
+</button>
+
+<button class="gray"
+onclick="showScreen('home')">
+Powrót
+</button>
+
+</div>
+
+<div id="zadlawienie2" class="screen">
+
+<h2>🫁 Niedrożność dróg oddechowych</h2>
+
+<div class="card">
+1. 5 uderzeń między łopatki
+</div>
+
+<div class="card">
+2. 5 uciśnięć nadbrzusza
+</div>
+
+<div class="card">
+3. Powtarzaj naprzemiennie
+</div>
+
+<div class="card">
+4. Utrata przytomności → RKO
+</div>
+
+<button class="gray"
+onclick="showScreen('home')">
+Powrót
+</button>
+
+</div>
+
+<!-- OPARZENIA -->
+
+<div id="oparzenia" class="screen">
+
+<h2>🔥 Oparzenia</h2>
+
+<div class="card">✅ Chłodź 20 minut wodą</div>
+<div class="card">✅ Usuń biżuterię</div>
+<div class="card">✅ Załóż opatrunek</div>
+<div class="card">❌ Nie używaj lodu</div>
+
+<button class="gray"
+onclick="showScreen('home')">
+Powrót
+</button>
+
+</div>
+
+<!-- DZIECI -->
+
+<div id="dzieci" class="screen">
+
+<h2>👶 Pierwsza pomoc dzieci</h2>
+
+<div class="card">
+🫁 Zadławienie niemowlęcia
+</div>
+
+<div class="card">
+🫀 RKO dziecka
+</div>
+
+<div class="card">
+🔥 Oparzenie dziecka
+</div>
+
+<button class="gray"
+onclick="showScreen('home')">
+Powrót
+</button>
+
+</div>
+
+<div class="footer">
+Ergo Ratownik 24/7
+</div>
+
+<script>
+
+function showScreen(id){
+
+document
+.querySelectorAll('.screen')
+.forEach(screen=>{
+screen.classList.remove('active');
+});
+
+document
+.getElementById(id)
+.classList.add('active');
+}
+
+let seconds = 0;
+
+setInterval(()=>{
+
+const timer =
+document.getElementById('timer');
+
+if(timer){
+
+seconds++;
+
+const min =
+String(Math.floor(seconds/60))
+.padStart(2,'0');
+
+const sec =
+String(seconds%60)
+.padStart(2,'0');
+
+timer.innerHTML =
+min + ":" + sec;
+}
+
+},1000);
+
+let metro=null;
+
+function toggleMetronome(){
+
+const beat =
+document.getElementById("beat");
+
+if(metro){
+
+clearInterval(metro);
+metro=null;
+beat.innerHTML="⚫";
+return;
+}
+
+metro=setInterval(()=>{
+
+beat.classList.toggle("blink");
+
+if(beat.innerHTML==="⚫"){
+beat.innerHTML="🔴";
+}else{
+beat.innerHTML="⚫";
+}
+
+},545);
+
+}
+
+if("serviceWorker" in navigator){
+navigator.serviceWorker.register("./service-worker.js");
+}
+
+</script>
+
+</body>
+</html>
