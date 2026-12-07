@@ -129,7 +129,9 @@ Jeżeli nie oddycha prawidłowo rozpocznij RKO.
 <button class="red" onclick="toggleMetronome()">
 🎵 Start / Stop Metronomu
 </button>
-
+<div class="card">
+🎵 Tempo RKO: 110 uciśnięć/min
+</div>
 <div id="metro" class="metro">⚫</div>
 
 <div class="card">
@@ -397,25 +399,68 @@ String(s).padStart(2,'0');
 }
 },1000);
 
-let metro=null;
+let metro = null;
+let audioCtx = null;
+
+function beep(){
+
+if(!audioCtx){
+audioCtx =
+new (window.AudioContext || window.webkitAudioContext)();
+}
+
+const osc = audioCtx.createOscillator();
+const gain = audioCtx.createGain();
+
+osc.type = "square";
+osc.frequency.value = 1000;
+
+osc.connect(gain);
+gain.connect(audioCtx.destination);
+
+gain.gain.setValueAtTime(
+0.3,
+audioCtx.currentTime
+);
+
+gain.gain.exponentialRampToValueAtTime(
+0.001,
+audioCtx.currentTime + 0.08
+);
+
+osc.start();
+osc.stop(audioCtx.currentTime + 0.08);
+
+}
 
 function toggleMetronome(){
 
-const icon=document.getElementById("metro");
+const icon =
+document.getElementById("metro");
 
 if(metro){
+
 clearInterval(metro);
-metro=null;
-icon.innerHTML="⚫";
+metro = null;
+
+icon.innerHTML = "⚫";
+
 return;
 }
 
-metro=setInterval(()=>{
+beep();
+
+metro = setInterval(()=>{
+
+beep();
+
 icon.classList.toggle("blink");
-icon.innerHTML=
-icon.innerHTML==="⚫"
+
+icon.innerHTML =
+icon.innerHTML === "⚫"
 ? "🔴"
 : "⚫";
+
 },545);
 
 }
