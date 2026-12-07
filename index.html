@@ -107,7 +107,7 @@ color:#666;
 
 <div class="emergency"
 onclick="alert('Zadzwoń pod numer 112 lub 999')">
-📞 WEZWIJ POMOC 112
+📞 WEZWIJ POMOC 112 lub 999
 </div>
 
 <div class="header">
@@ -121,6 +121,9 @@ onclick="alert('Zadzwoń pod numer 112 lub 999')">
 
 <button class="red" onclick="showScreen('rko')">
 🫀 Nagłe zatrzymanie krążenia
+</button>
+<button class="red" onclick="toggleMetronome()">
+🎵 Start / Stop Metronomu RKO
 </button>
 
 <button class="blue" onclick="showScreen('zawal')">
@@ -385,6 +388,49 @@ behavior:'smooth'
 });
 }
 </script>
+<script>
 
+let metronome = null;
+
+function toggleMetronome() {
+
+    if (metronome) {
+        clearInterval(metronome);
+        metronome = null;
+        alert("Metronom zatrzymany");
+        return;
+    }
+
+    const audioContext =
+        new (window.AudioContext || window.webkitAudioContext)();
+
+    metronome = setInterval(() => {
+
+        const osc = audioContext.createOscillator();
+        const gain = audioContext.createGain();
+
+        osc.connect(gain);
+        gain.connect(audioContext.destination);
+
+        osc.frequency.value = 1000;
+
+        gain.gain.setValueAtTime(
+            0.2,
+            audioContext.currentTime
+        );
+
+        gain.gain.exponentialRampToValueAtTime(
+            0.0001,
+            audioContext.currentTime + 0.1
+        );
+
+        osc.start();
+        osc.stop(audioContext.currentTime + 0.1);
+
+    }, 545);
+
+}
+
+</script>
 </body>
 </html>
