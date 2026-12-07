@@ -1,1 +1,426 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>⚡ Ergo Ratownik 24/7</title>
 
+<style>
+body{
+margin:0;
+font-family:Arial,sans-serif;
+background:#f4f4f4;
+}
+
+header{
+background:#d90429;
+color:white;
+text-align:center;
+padding:20px;
+font-size:28px;
+font-weight:bold;
+}
+
+.screen{
+display:none;
+padding:20px;
+max-width:900px;
+margin:auto;
+}
+
+.active{
+display:block;
+}
+
+.card{
+background:white;
+padding:15px;
+margin:10px 0;
+border-radius:10px;
+box-shadow:0 2px 6px rgba(0,0,0,0.12);
+}
+
+button,a.btn{
+display:block;
+width:100%;
+padding:15px;
+margin:8px 0;
+border:none;
+border-radius:10px;
+text-align:center;
+text-decoration:none;
+font-size:18px;
+font-weight:bold;
+cursor:pointer;
+}
+
+.red{background:#d90429;color:white;}
+.blue{background:#1d3557;color:white;}
+.green{background:#2a9d8f;color:white;}
+.gray{background:#6c757d;color:white;}
+.orange{background:#f77f00;color:white;}
+
+.timer{
+font-size:40px;
+text-align:center;
+font-weight:bold;
+color:#d90429;
+}
+
+.metro{
+font-size:40px;
+text-align:center;
+}
+
+.blink{
+color:red;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+⚡ Ergo Ratownik 24/7
+</header>
+
+<div class="screen active" id="home">
+
+<a class="btn red" href="tel:112">📞 DZWOŃ 112</a>
+
+<a class="btn orange" href="tel:999">🚑 DZWOŃ 999</a>
+
+<button class="red" onclick="openScreen('rko')">🫀 NZK / RKO</button>
+
+<button class="blue" onclick="openScreen('zawal')">❤️ Zawał</button>
+
+<button class="blue" onclick="openScreen('udar')">🧠 Udar</button>
+
+<button class="green" onclick="openScreen('zadlawienie')">🫁 Zadławienie</button>
+
+<button class="green" onclick="openScreen('oparzenia')">🔥 Oparzenia</button>
+
+<button class="orange" onclick="openScreen('krwotok')">🩸 Krwotok</button>
+
+<button class="orange" onclick="openScreen('anafilaksja')">💉 Anafilaksja</button>
+
+<button class="blue" onclick="openScreen('padaczka')">🧠 Padaczka</button>
+
+<button class="blue" onclick="openScreen('aed')">⚡ AED</button>
+
+<button class="green" onclick="openScreen('dzieci')">👶 Dzieci</button>
+
+</div>
+
+<div id="rko" class="screen">
+
+<h2>🫀 Resuscytacja</h2>
+
+<div class="card">
+Sprawdź przytomność i oddech.
+Jeżeli nie oddycha prawidłowo rozpocznij RKO.
+</div>
+
+<div class="card">
+⏱️ Czas RKO
+<div id="timer" class="timer">00:00</div>
+</div>
+
+<button class="red" onclick="toggleMetronome()">
+🎵 Start / Stop Metronomu
+</button>
+
+<div id="metro" class="metro">⚫</div>
+
+<div class="card">
+30 uciśnięć
+</div>
+
+<div class="card">
+2 oddechy
+</div>
+
+<div class="card">
+Tempo 100-120/min
+</div>
+
+<div class="card">
+Głębokość 5-6 cm
+</div>
+
+<button class="gray" onclick="openScreen('home')">
+Powrót
+</button>
+
+</div>
+
+<div id="zawal" class="screen">
+
+<h2>❤️ Podejrzenie zawału</h2>
+
+<div class="card">
+✅ Przerwij wysiłek
+</div>
+
+<div class="card">
+✅ Posadź chorego
+</div>
+
+<div class="card">
+✅ Dzwoń 112
+</div>
+
+<div class="card">
+✅ Monitoruj oddech
+</div>
+
+<button class="gray" onclick="openScreen('home')">
+Powrót
+</button>
+
+</div>
+
+<div id="udar" class="screen">
+
+<h2>🧠 Test FAST</h2>
+
+<div class="card">🙂 Asymetria twarzy?</div>
+
+<div class="card">✋ Opadanie ręki?</div>
+
+<div class="card">🗣 Zaburzenia mowy?</div>
+
+<div class="card">
+☎️ Jeśli TAK, dzwoń 112.
+</div>
+
+<button class="gray" onclick="openScreen('home')">
+Powrót
+</button>
+
+</div>
+
+<div id="zadlawienie" class="screen">
+
+<h2>🫁 Zadławienie</h2>
+
+<div class="card">
+Kaszel skuteczny → zachęcaj do kaszlu.
+</div>
+
+<div class="card">
+Kaszel nieskuteczny →
+5 uderzeń między łopatki,
+5 uciśnięć nadbrzusza.
+</div>
+
+<button class="gray" onclick="openScreen('home')">
+Powrót
+</button>
+
+</div>
+
+<div id="oparzenia" class="screen">
+
+<h2>🔥 Oparzenia</h2>
+
+<div class="card">
+✅ Chłodź wodą 20 minut
+</div>
+
+<div class="card">
+✅ Usuń biżuterię
+</div>
+
+<div class="card">
+❌ Nie używaj lodu
+</div>
+
+<button class="gray" onclick="openScreen('home')">
+Powrót
+</button>
+
+</div>
+
+<div id="krwotok" class="screen">
+
+<h2>🩸 Krwotok</h2>
+
+<div class="card">
+✅ Uciśnij miejsce krwawienia
+</div>
+
+<div class="card">
+✅ Załóż opatrunek uciskowy
+</div>
+
+<div class="card">
+✅ Dzwoń 112
+</div>
+
+<div class="card">
+W przypadku masywnego krwotoku rozważ opaskę uciskową.
+</div>
+
+<button class="gray" onclick="openScreen('home')">
+Powrót
+</button>
+
+</div>
+
+<div id="anafilaksja" class="screen">
+
+<h2>💉 Anafilaksja</h2>
+
+<div class="card">
+✅ Dzwoń 112
+</div>
+
+<div class="card">
+✅ Pomóż użyć EpiPen/Jext/Anapen
+</div>
+
+<div class="card">
+✅ Monitoruj oddech
+</div>
+
+<button class="gray" onclick="openScreen('home')">
+Powrót
+</button>
+
+</div>
+
+<div id="padaczka" class="screen">
+
+<h2>🧠 Padaczka / Drgawki</h2>
+
+<div class="card">
+✅ Chroń głowę
+</div>
+
+<div class="card">
+✅ Usuń niebezpieczne przedmioty
+</div>
+
+<div class="card">
+✅ Mierz czas napadu
+</div>
+
+<div class="card">
+❌ Nie wkładaj nic do ust
+</div>
+
+<div class="card">
+❌ Nie przytrzymuj siłą
+</div>
+
+<div class="card">
+☎️ 112 gdy napad trwa ponad 5 minut lub jest pierwszym napadem.
+</div>
+
+<button class="gray" onclick="openScreen('home')">
+Powrót
+</button>
+
+</div>
+
+<div id="aed" class="screen">
+
+<h2>⚡ AED</h2>
+
+<div class="card">
+1. Włącz AED
+</div>
+
+<div class="card">
+2. Naklej elektrody
+</div>
+
+<div class="card">
+3. Nie dotykaj podczas analizy
+</div>
+
+<div class="card">
+4. Wykonuj polecenia AED
+</div>
+
+<button class="gray" onclick="openScreen('home')">
+Powrót
+</button>
+
+</div>
+
+<div id="dzieci" class="screen">
+
+<h2>👶 Pierwsza pomoc dzieci</h2>
+
+<div class="card">
+🫁 Zadławienie niemowlęcia
+</div>
+
+<div class="card">
+🫀 RKO dziecka
+</div>
+
+<div class="card">
+🌡️ Drgawki gorączkowe
+</div>
+
+<button class="gray" onclick="openScreen('home')">
+Powrót
+</button>
+
+</div>
+
+<script>
+
+function openScreen(id){
+document.querySelectorAll('.screen').forEach(s=>{
+s.classList.remove('active');
+});
+document.getElementById(id).classList.add('active');
+window.scrollTo(0,0);
+}
+
+let seconds=0;
+
+setInterval(()=>{
+const t=document.getElementById("timer");
+if(t){
+seconds++;
+let m=Math.floor(seconds/60);
+let s=seconds%60;
+t.innerHTML=
+String(m).padStart(2,'0')
++':'+
+String(s).padStart(2,'0');
+}
+},1000);
+
+let metro=null;
+
+function toggleMetronome(){
+
+const icon=document.getElementById("metro");
+
+if(metro){
+clearInterval(metro);
+metro=null;
+icon.innerHTML="⚫";
+return;
+}
+
+metro=setInterval(()=>{
+icon.classList.toggle("blink");
+icon.innerHTML=
+icon.innerHTML==="⚫"
+? "🔴"
+: "⚫";
+},545);
+
+}
+
+</script>
+
+</body>
+</html>
